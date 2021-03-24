@@ -56,10 +56,9 @@ If /subpattern1/ is of the form =(or <pat1> <pat2> ...)= however, it tries to ma
 #+BEGIN_SRC lisp
 (match (list 2 5)
   ((guard (list x y)     ; subpattern1
-          (= 10 (* x y)) ; test-form
-          (- x y) (satisfies evenp)) ; generator-form, subpattern2
+          (= 10 (* x y))) ; test-form
    t))
-;; --> nil, since (- x y) == 3 does not satisfies evenp
+;; --> t
 
 (match '(1)
   ((guard (or (list x) x)     ; subpattern1
