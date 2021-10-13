@@ -44,8 +44,8 @@ It does not match when /subpattern/ matches. The variables used in
 + /generator-form/ :: a form that produce a value, which are then matched against
      the next /subpattern2/.
 
-The object is first matched against /subpattern1/. If that fails, whole
-clause declines the matching. Otherwise, /test-form/ is evaluated. When the
+The object is first matched against /subpattern1/. If that fails, the whole match fails.
+Otherwise, /test-form/ is evaluated. When the
 result is true, then each of /generator-form/ is evaluated and matched
 against corresponding /subpattern2/.
 
