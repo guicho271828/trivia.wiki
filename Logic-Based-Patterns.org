@@ -4,7 +4,7 @@
             
             or  &rest /subpattterns/
 
-They matches when all/some of the subpatterns matches against the element.
+They match when all/some of the subpatterns matches against the element.
 For example,
 
 #+BEGIN_SRC lisp
