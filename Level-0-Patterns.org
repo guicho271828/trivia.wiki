@@ -1,8 +1,8 @@
 Level0 pattern matchers provide a very limited set of patterns.
 These are used for implementing level 1 / 2 patterns.
-As this is a part of a compiler, the implementation of level 0 matcher is aimed at cleanness and not speed.
+As this is merely a part of the compiler, the implementation of level 0 matcher is aimed at cleanness and not speed, or extensibility.
 
-Available Patterns are restricted to: =list, list*, cons=, constant, variable, wildcard (_).
+Available Patterns are restricted to: =list, list*, cons=, constant, variable, wildcard (=_=).
 
 Any symbols are considered as variables, except for constant symbols (namely,
  =t=, =nil= and keywords) and those named as =_= (checked by the symbol's name, they don't have to be exported).
