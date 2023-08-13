@@ -10,7 +10,7 @@ the variable is accessed by =symbol-macrolet= instead of =let=. This allows the 
 
 If /eager/ variable is provided, then it is bound by =let=. (Useful when the duplicated calls to the accessor can be a bottleneck.)
 
-*Example*:
+*Examples*:
 
 #+BEGIN_SRC lisp
 (defvar *x* (list 0 1))
@@ -30,6 +30,13 @@ If /eager/ variable is provided, then it is bound by =let=. (Useful when the dup
 The current matching value is bound to =var=.
 The result of evaluating =value= using =var= is then matched against =pattern=.
 =var= is optional and can be omitted when =value= is a constant and does not need the current matching value.
+
+#+begin_src lisp
+(trivia:match 4
+  ((trivia:<> (list "foo" x) `("foo" ,(* y y)) y)
+   x))
+; 16
+#+end_src
 
 This is important when you write a =defpattern= that has a default
 value. Consider writing a derived pattern that matches against both a symbol =string=
