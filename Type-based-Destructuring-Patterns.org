@@ -22,19 +22,43 @@ subpatterns with =car= and =cdr= of that cons cell.
             
             list* &rest /subpatterns/
 
-Both patterns checks if the object is of type =list=, has the same length and then matches the contents to the subpatterns. =list*= also checks the elements against the subpatterns, however the
-last pattern is matched against =nthcdr= of the list. Thus, the code below
-returns =3=.
+Typically, both patterns check if the object is of type =list= and has the same length (=list*= with one subpattern is an exception as we will see), and then matches the contents to the subpatterns. =list*= also checks the elements against the subpatterns, however the
+last pattern is matched against =nthcdr= of the list. This is shown in the examples below:
 
 #+BEGIN_SRC lisp
+;; The last element in the list* pattern matches the nthcdr
 (match '(1 2 . 3)
-  ((list* _ _ x)
-   x))
+  ((list* _ _ x) x)) ; => 3
+
+;; In the most common case (a normal list) this means it matches the rest of the list
+(match '(1 2 3)
+  ((list* _ x) x))) ; => (2 3)
+
+;; The number of elements must match the pattern 
+(match '(1 2 3)
+  ((list _ x) x))) ; => nil
+;; The list length was three but the list pattern only covered two elements.
 #+END_SRC
 
-When =list*= pattern has a single subpattern =x= e.g. =(list* x)=, however, the object type is not checked and the object always matches. This is related to the definition of list* in [[CLHS][http://clhs.lisp.se/Body/f_list_.htm]]:
+As mentioned previously, the =list*= pattern with a single subpattern, e.g. =(list* x)= behaves differently: the object type is *NOT* checked and the object *always matches*. Here is an example of when this might be confusing:
 
-: If list* receives only one object, that object is returned, regardless of whether or not it is a list. 
+#+begin_src lisp
+;; LIST* may not work as you expect!
+(match 1
+  ;; If out intent is to...
+  ((list x) x) ; extract the element of a single element list..
+  ((list* x) (apply #'+ x)) ; sum the whole list for longer ones...
+  ((and (type number) x) (* x x))) ; and square plain numbers...
+;; Then this will not work!
+;; In fact, we get an error complaining that 1 is not a list!
+;; This is because LIST* matched with 1
+#+end_src
+
+The reasoning behind this behavior is related to the definition of list* in [[CLHS][http://clhs.lisp.se/Body/f_list_.htm]]:
+
+#+begin_quote
+If list* receives only one object, that object is returned, regardless of whether or not it is a list. 
+#+end_quote
 
 Pattern matching/destructuring is a dual operation of object construction. If a vector is created with a constructor form =(vector 1 2 3)=, the pattern which matches the object should also resemble the form, e.g. =(vector a b c)=. Since destructor & constructor are dual, it is better if the behavior of the pattern reflects the original function.
 
