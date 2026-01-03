@@ -142,13 +142,53 @@ We just post an example for each of three style here.
 ** Type Pattern, Satisfies Pattern
 
 + Syntax :: type /type/
-            
-            satisfies /predicate/
-+ /type/ :: type specifier, not evaluated.
-+ /predicate/ :: a name of a boolean function of 1 argument, not evaluated.
+  + /type/ :: type specifier, not evaluated. See [[https://www.lispworks.com/documentation/HyperSpec/Body/04_bc.htm][CLHS: Section 4.2.3]] and [[https://www.lispworks.com/documentation/HyperSpec/Body/c_types_.htm][CLHS: Section The Types and Classes Dictionary]].
++ Syntax :: satisfies /predicate/
+  + /predicate/ :: a name of a boolean function of 1 argument, not evaluated. Same syntax as the compound type specifier [[https://www.lispworks.com/documentation/HyperSpec/Body/t_satisf.htm#satisfies][SATISFIES]] except =lambda= expressions /are/ allowed.
 
 =type= pattern matches if the object is of /type/. =satisfies= matches if
 the /predicate/ returns true for the object. =lambda= form is acceptable.
+
+Note that satisfies the trivia pattern is distinct from but often functionally similar to =satisfies=, the compound type specifier: Both of these examples will match even integers, but the first example is using trivia's satisfies pattern, while the latter is using the type specifier for the matching. This difference in implementation also matters when it comes to =and= as the =and= trivia pattern can destructure and bind variables to be used in the body while the type specifier =and= does not have this feature (which is why the second feature has two =and= forms).
+
+#+begin_src lisp
+(match 2
+  ((and (type integer) (satisfies evenp) x) x)) ; => 2
+
+(match 2
+  ((and (type (and integer (satisfies evenp))) x) x)) ; => 2
+#+end_src
+
+Handling of =lambda= forms in satisfies is currently broken due to an issue in an inference rule. (Hopefully will be fixed soon).
+
+#+begin_src lisp
+;; Matches properly only after adding symbol check in unary-function
+;; inference rule
+(match 2
+  ((satisfies (lambda (x) (evenp x))) :short)) ; => :EVEN or TYPE-ERROR
+
+;; Workaround: Matches properly
+(match 2
+  ((guard1 x ((lambda (x) (evenp x)) x)) :even)) ; => :EVEN
+
+
+;; Works as described only after unary-function inference rule is
+;; modified to ensure the function is designated by a symbol before
+;; doing the type inference
+(match :long-keyword
+  ((satisfies (lambda (x) (> 5 (length (string x))))) :short)
+  ((satisfies (lambda (x) (<= 5 (length (string x))))) :long))
+;; before: => Errors out during optimization because (lambda ...) is not a symbol
+;; after: => :LONG as it should
+
+#+end_src
+
+To fix change the match rule in the =unary-function= inference rule to ensure that the function is designated by a symbol before trying symbol stuff with it.
+
+#+begin_src diff
+-((list function '?)
++((list (and (type symbol) function) '?)
+#+end_src
 
 ** Assoc, Property, Alist, Plist Pattern
 
