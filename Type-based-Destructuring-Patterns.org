@@ -159,7 +159,7 @@ Note that satisfies the trivia pattern is distinct from but often functionally s
   ((and (type (and integer (satisfies evenp))) x) x)) ; => 2
 #+end_src
 
-Handling of =lambda= forms in satisfies is currently broken due to an issue in an inference rule. (Hopefully will be fixed soon).
+Handling of =lambda= forms in satisfies is currently broken due to an issue in an inference rule. (Hopefully will be fixed soon). See [[https://github.com/guicho271828/trivia/issues/153][`(satisfies (lambda ...))` pattern fails due to lack of type checking in inference during optimization · Issue #153 · guicho271828/trivia]] and [[https://github.com/guicho271828/type-i/pull/8][Improve `unary-function` inference rule by yuki-tsubaki · Pull Request #8 · guicho271828/type-i]].
 
 #+begin_src lisp
 ;; Matches properly only after adding symbol check in unary-function
