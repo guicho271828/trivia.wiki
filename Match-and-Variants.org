@@ -14,7 +14,7 @@
 
 Matches /argument/ against the patterns provided in /clauses/. Evaluate the /bodyform/ of the first clause whose pattern matches against /argument/. /bodyform/ is treated as an implicit progn.
 
-If no clauses have matched the given argument, /match/ returns /nil/. In contrast, /ematch/ signals an error match-error/, and /cmatch/ signals a correctable /match-error/.
+If no clauses have matched the given argument, /match/ returns /nil/. In contrast, /ematch/ signals an error /match-error/, and /cmatch/ signals a correctable /match-error/.
 
 ** Macro /match*,ematch*,cmatch*/
 
