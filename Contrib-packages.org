@@ -124,3 +124,12 @@ Loading this package and using the :fare-quasiquote readtable, you can now write
     (assert (= 2 c))))
 #+END_SRC
 
+Be careful with a wildcard inside a backquote. The first of these matches. The second does not.
+
+#+BEGIN_SRC lisp
+(match '(1 2 3)
+  (`(,_ . ,d) d))
+
+(match '(1 2 3)
+  (`(_ . ,d) d))
+#+END_SRC
